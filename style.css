@@ -1,0 +1,207 @@
+/* Le Jardin Privé - feuille de style commune */
+:root {
+  --sauge: #6f8f7a;
+  --sauge-fonce: #4e6b58;
+  --sauge-clair: #eef3ef;
+  --texte: #2b2f2c;
+  --gris: #6b716d;
+  --bord: #e3e8e4;
+  --blanc: #ffffff;
+  --rayon: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: var(--texte);
+  line-height: 1.65;
+  background: var(--blanc);
+  position: relative;
+}
+
+
+img { max-width: 100%; display: block; }
+a { color: var(--sauge-fonce); }
+
+.container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+/* En-tête */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bord);
+}
+nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; gap: 16px; }
+.logo { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; color: var(--sauge-fonce); text-decoration: none; letter-spacing: 0.5px; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--texte); font-size: 0.95rem; }
+.nav-links a:hover, .nav-links a.actif { color: var(--sauge); }
+
+/* Titres */
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
+h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.2; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 14px; }
+h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.chapeau { color: var(--gris); max-width: 680px; margin: 0 auto 40px; text-align: center; }
+.centre { text-align: center; }
+
+section { padding: 80px 0; }
+.fond-clair { background: rgba(238, 243, 239, 0.75); }
+
+/* Hero */
+.hero { padding: 0; position: relative; min-height: 78vh; display: flex; align-items: center; color: #fff; }
+.hero img.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25, 35, 28, 0.62), rgba(25, 35, 28, 0.15)); z-index: -1; }
+.hero .contenu { max-width: 620px; padding: 80px 0; }
+.hero p { font-size: 1.15rem; margin: 18px 0 30px; opacity: 0.95; }
+.hero-bandeau { position: relative; isolation: isolate; overflow: hidden; }
+
+/* Boutons */
+.btn { display: inline-block; background: var(--sauge); color: #fff; text-decoration: none; padding: 13px 30px; border-radius: 40px; transition: background 0.2s, transform 0.2s; border: 2px solid var(--sauge); }
+.btn:hover { background: var(--sauge-fonce); border-color: var(--sauge-fonce); transform: translateY(-1px); }
+.btn-ligne { background: transparent; color: var(--sauge-fonce); }
+.btn-ligne:hover { color: #fff; }
+.hero .btn-ligne { color: #fff; border-color: #fff; }
+.boutons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Atouts */
+.atouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.atout { background: #fff; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 26px; }
+.atout .ico { font-size: 1.7rem; margin-bottom: 10px; }
+.atout p { color: var(--gris); font-size: 0.95rem; }
+
+/* Galerie */
+.galerie { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 14px; }
+.galerie figure { margin: 0; overflow: hidden; border-radius: var(--rayon); position: relative; }
+.galerie figure.grand { grid-column: span 2; grid-row: span 2; }
+.galerie img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.galerie figure:hover img { transform: scale(1.04); }
+.galerie figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; font-size: 0.85rem; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.55)); }
+
+/* Cartes offres */
+.offres { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+.offre { background: #fff; border: 1px solid var(--bord); border-radius: var(--rayon); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 24px rgba(40, 60, 45, 0.06); }
+.offre img { height: 240px; width: 100%; object-fit: cover; }
+.offre .corps { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.offre .etiquette { display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--sauge-fonce); background: var(--sauge-clair); padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; align-self: flex-start; }
+.prix { font-size: 2rem; color: var(--sauge-fonce); font-family: Georgia, serif; margin: 6px 0 2px; }
+.prix small { font-size: 0.95rem; color: var(--gris); font-family: "Helvetica Neue", Arial, sans-serif; }
+.offre ul { list-style: none; margin: 14px 0 20px; flex: 1; }
+.offre li { padding: 6px 0 6px 24px; position: relative; font-size: 0.95rem; color: var(--gris); border-bottom: 1px dashed var(--bord); }
+.offre li::before { content: "✓"; position: absolute; left: 0; color: var(--sauge); }
+.offre .btn { text-align: center; }
+
+/* Tableau salle de réunion */
+.salle { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.tarifs { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--rayon); overflow: hidden; border: 1px solid var(--bord); }
+.tarifs th, .tarifs td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--bord); }
+.tarifs th { background: var(--sauge-clair); font-weight: normal; color: var(--sauge-fonce); }
+.tarifs td.montant { font-family: Georgia, serif; font-size: 1.3rem; color: var(--sauge-fonce); text-align: right; }
+.tarifs tr:last-child td { border-bottom: none; }
+
+/* Espaces communs */
+.communs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.communs img { border-radius: var(--rayon); max-height: 520px; width: 100%; object-fit: cover; }
+.communs ul { list-style: none; margin-top: 16px; }
+.communs li { padding: 10px 0; border-bottom: 1px solid var(--bord); }
+
+/* Avis */
+.avis-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-bottom: 34px; }
+.avis { background: #fff; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 24px; }
+.avis .etoiles { color: #e3a73b; letter-spacing: 2px; margin-bottom: 10px; }
+.avis p { font-style: italic; color: var(--texte); }
+.avis .auteur { margin-top: 12px; font-size: 0.9rem; color: var(--gris); font-style: normal; }
+.google-bloc { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.google-g { width: 26px; height: 26px; }
+
+/* Accès / contact */
+.contact-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+.contact-info p { margin-bottom: 18px; }
+.contact-info strong { display: block; color: var(--sauge-fonce); font-weight: normal; font-family: Georgia, serif; font-size: 1.1rem; }
+.carte { border: 0; width: 100%; min-height: 340px; border-radius: var(--rayon); }
+
+.note { font-size: 0.85rem; color: var(--gris); margin-top: 14px; }
+
+footer { background: #2b2f2c; color: #cfd6d1; padding: 34px 0; text-align: center; font-size: 0.9rem; }
+footer a { color: #cfd6d1; }
+
+@media (max-width: 860px) {
+  .nav-links { gap: 16px; }
+  .nav-links li.optionnel { display: none; }
+  .galerie { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
+  .salle, .communs, .contact-grille { grid-template-columns: 1fr; }
+  section { padding: 60px 0; }
+}
+@media (max-width: 520px) {
+  .logo { font-size: 1.2rem; }
+  .nav-links { gap: 12px; font-size: 0.85rem; }
+}
+
+/* ---------- Carrousel photos (sans recadrage) ---------- */
+.carrousel { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #f3f5f3; }
+.carrousel .piste { display: flex; height: 100%; transition: transform 0.45s ease; }
+.carrousel .diapo { flex: 0 0 100%; height: 100%; position: relative; cursor: zoom-in; overflow: hidden; }
+.carrousel .diapo::before { content: ""; position: absolute; inset: -20px; background: var(--fond) center / cover; filter: blur(18px) brightness(0.95); opacity: 0.6; }
+.offre .carrousel .diapo img, .carrousel .diapo img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.carrousel .fleche { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.9); color: var(--texte); font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); z-index: 2; }
+.carrousel .fleche:hover { background: #fff; }
+.carrousel .prec { left: 10px; }
+.carrousel .suiv { right: 10px; }
+.carrousel .points { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 7px; z-index: 2; }
+.carrousel .points button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(255, 255, 255, 0.6); cursor: pointer; box-shadow: 0 0 3px rgba(0, 0, 0, 0.3); }
+.carrousel .points button.actif { background: #fff; transform: scale(1.25); }
+.carrousel .compteur { position: absolute; top: 10px; right: 10px; background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 0.75rem; padding: 3px 9px; border-radius: 12px; z-index: 2; }
+.carrousel.grand { aspect-ratio: 3 / 4; border-radius: var(--rayon); max-height: 640px; width: 100%; }
+.galerie figure { cursor: zoom-in; }
+
+/* ---------- Visionneuse plein écran ---------- */
+.visionneuse { position: fixed; inset: 0; background: rgba(15, 20, 17, 0.92); z-index: 200; display: none; align-items: center; justify-content: center; padding: 30px 70px; }
+.visionneuse.ouverte { display: flex; }
+.visionneuse figure { margin: 0; text-align: center; }
+.visionneuse img { max-width: 100%; max-height: calc(100vh - 110px); border-radius: 6px; margin: 0 auto; }
+.visionneuse figcaption { color: #dfe5e1; font-size: 0.9rem; margin-top: 12px; }
+.visionneuse .fleche, .visionneuse .fermer { position: absolute; background: rgba(255, 255, 255, 0.12); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 2rem; line-height: 1; cursor: pointer; }
+.visionneuse .fleche:hover, .visionneuse .fermer:hover { background: rgba(255, 255, 255, 0.25); }
+.visionneuse .prec { left: 14px; top: 50%; transform: translateY(-50%); }
+.visionneuse .suiv { right: 14px; top: 50%; transform: translateY(-50%); }
+.visionneuse .fermer { top: 14px; right: 14px; }
+.visionneuse.unique .fleche { display: none; }
+@media (max-width: 600px) { .visionneuse { padding: 60px 8px; } .visionneuse .fleche { top: auto; bottom: 14px; transform: none; } }
+
+/* ---------- Avis Google ---------- */
+.avis-resume { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 34px; }
+.avis-resume .note { font-family: Georgia, serif; font-size: 3.2rem; color: var(--texte); line-height: 1; }
+.avis-resume .nb { display: block; color: var(--gris); font-size: 0.9rem; }
+.etoiles { color: #f5b301; letter-spacing: 2px; }
+.etoiles.grandes { font-size: 1.5rem; display: block; }
+.etoiles .vide { color: #d9dcd9; }
+.avis { box-shadow: 0 6px 24px rgba(40, 60, 45, 0.06); display: flex; flex-direction: column; gap: 10px; }
+.avis p { font-style: normal; color: var(--texte); font-size: 0.95rem; }
+.avis-tete { display: flex; align-items: center; gap: 12px; }
+.avis-tete strong { display: block; font-weight: 600; font-size: 0.95rem; }
+.avis-tete .date { display: block; color: var(--gris); font-size: 0.8rem; }
+.avis-tete .pastille { width: 40px; height: 40px; border-radius: 50%; background: var(--sauge); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; }
+.avis-tete .g { margin-left: auto; font-weight: 700; font-family: Arial, sans-serif; color: #4285f4; font-size: 1.2rem; }
+
+.avis-grille { display: flex; flex-wrap: wrap; justify-content: center; }
+.avis-grille .avis { flex: 1 1 300px; max-width: 360px; }
+
+.communs .carrousel img { max-height: none; border-radius: 0; }
+
+.hero img.fond { object-position: 50% 30%; }
+
+/* Bannière en deux colonnes sur ordinateur : texte à gauche, photo verticale à droite */
+@media (min-width: 861px) {
+  .hero { color: var(--texte); min-height: 640px; background: var(--sauge-clair); }
+  .hero::after { display: none; }
+  .hero img.fond { left: auto; right: 0; width: 48%; height: 100%; object-position: 50% 35%; }
+  .hero .container { width: 100%; }
+  .hero .contenu { max-width: 46%; padding: 100px 0; }
+  .hero p { color: var(--gris); }
+  .hero .btn-ligne { color: var(--sauge-fonce); border-color: var(--sauge); }
+  .hero .btn-ligne:hover { color: #fff; }
+}

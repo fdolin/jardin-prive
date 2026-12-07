@@ -1,726 +1,196 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Votre Espace Coworking - Bordeaux</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #546b66;
-            --secondary-color: #8b9d83;
-            --accent-color: #d4a574;
-            --text-dark: #1a1a1a;
-            --text-light: #ffffff;
-            --bg-light: #f8f6f1;
-            --bg-dark: #2a2a2a;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', serif;
-            color: var(--text-dark);
-            line-height: 1.7;
-            background-color: var(--bg-light);
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 1.5rem 5%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(45, 90, 61, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            padding: 1rem 5%;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-
-        .logo-placeholder {
-            width: 150px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-dark);
-            text-decoration: none;
-            font-size: 1.1rem;
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--accent-color);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            margin-top: 90px;
-            min-height: 85vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background: linear-gradient(135deg, var(--bg-light) 0%, #e8e4d9 100%);
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(45, 90, 61, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            max-width: 1400px;
-            padding: 0 5%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-text h1 {
-            font-family: 'Inter', serif;
-            font-size: 4rem;
-            font-weight: 700;
-            line-height: 1.1;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero-text .subtitle {
-            font-size: 1.5rem;
-            color: var(--secondary-color);
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease-out 0.2s both;
-        }
-
-        .hero-text .address {
-            font-size: 1.2rem;
-            color: var(--accent-color);
-            font-weight: 600;
-            animation: fadeInUp 1s ease-out 0.4s both;
-        }
-
-        .hero-image-placeholder {
-            width: 100%;
-            height: 500px;
-            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-            text-align: center;
-            padding: 2rem;
-            animation: fadeInRight 1s ease-out 0.3s both;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-image-placeholder::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-            animation: shimmer 8s infinite linear;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        /* Description Section */
-        .description-section {
-            padding: 8rem 5%;
-            background: white;
-            position: relative;
-        }
-
-        .description-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            /*background: linear-gradient(90deg, var(--primary-color), var(--accent-color));*/
-        }
-
-        .description-content {
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .description-content h2 {
-            font-family: 'Inter', serif;
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 2rem;
-        }
-
-        .description-content p {
-            font-size: 1.3rem;
-            line-height: 1.9;
-            color: var(--text-dark);
-            opacity: 0.9;
-        }
-
-        /* Offers Section */
-        .offers-section {
-            padding: 6rem 5%;
-            background: var(--bg-light);
-        }
-
-        .offers-grid {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 3rem;
-        }
-
-        .offer-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .offer-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
-        }
-
-        .offer-images {
-            position: relative;
-            height: 300px;
-            overflow: hidden;
-        }
-
-        .offer-images img {
-            transition: transform 0.6s ease;
-        }
-
-        .offer-card:hover .offer-images img {
-            transform: scale(1.05);
-        }
-
-        .offer-image-placeholder {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1rem;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .offer-content {
-            padding: 2.5rem;
-        }
-
-        .offer-content h3 {
-            font-family: 'Inter', serif;
-            font-size: 1.8rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .offer-price {
-            font-size: 1.5rem;
-            color: var(--accent-color);
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-
-        .offer-details {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--text-dark);
-            opacity: 0.85;
-            margin-bottom: 1.5rem;
-        }
-
-        .offer-amenities {
-            font-size: 1rem;
-            color: var(--secondary-color);
-            line-height: 1.7;
-            font-style: italic;
-        }
-
-        /* Map Section */
-        .map-section {
-            padding: 6rem 5%;
-            background: white;
-        }
-
-        .map-header {
-            max-width: 900px;
-            margin: 0 auto 3rem;
-            text-align: center;
-        }
-
-        .map-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 0.75rem;
-        }
-
-        .map-header p {
-            font-size: 1.25rem;
-            color: var(--secondary-color);
-        }
-
-        .map-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            height: 420px;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
-            border: 1px solid rgba(45, 90, 61, 0.15);
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-        }
-
-        /* Contact Section */
-        .contact-section {
-            padding: 8rem 5%;
-            background: var(--primary-color);
-            color: var(--text-light);
-            text-align: center;
-        }
-
-        .contact-section h2 {
-            font-family: 'Inter', serif;
-            font-size: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 5rem;
-            flex-wrap: wrap;
-            margin-bottom: 4rem;
-        }
-
-        .contact-item h3 {
-            font-family: 'Inter', serif;
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: var(--accent-color);
-        }
-
-        .contact-item a {
-            color: white;
-            text-decoration: none;
-            font-size: 1.5rem;
-            transition: color 0.3s ease;
-        }
-
-        .contact-item a:hover {
-            color: var(--accent-color);
-        }
-
-        .contact-item p {
-            font-size: 1.3rem;
-        }
-
-        /* Footer */
-        footer {
-            padding: 2rem 5%;
-            background: var(--bg-dark);
-            color: var(--text-light);
-            text-align: center;
-        }
-
-        .footer-logo {
-            margin-bottom: 1rem;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .hero-text h1 {
-                font-size: 3rem;
-            }
-
-            .nav-links {
-                gap: 1.5rem;
-            }
-
-            .contact-info {
-                gap: 3rem;
-            }
-
-            .hero img {
-                height: 360px !important;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .hero img {
-                height: 260px !important;
-            }
-
-            .offer-images {
-                height: 240px;
-            }
-
-            .map-container {
-                height: 320px;
-            }
-
-            .map-header h2 {
-                font-size: 2rem;
-            }
-
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-text .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .offers-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Scroll animations */
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .fade-in-section.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coworking Jardin Privé Bordeaux - Bureaux et open space près du Jardin Public</title>
+  <meta name="description" content="Coworking Jardin Privé à Bordeaux : postes en open space dès 120 € HT/mois, bureaux fermés 3 et 4 personnes, salle de réunion à louer. À deux pas du Jardin Public.">
+  <link rel="canonical" href="https://www.jardin-prive.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Coworking Jardin Privé - Bordeaux">
+  <meta property="og:description" content="Open space, bureaux fermés et salle de réunion dans un immeuble en pierre de taille, à côté du Jardin Public.">
+  <meta property="og:url" content="https://www.jardin-prive.com/">
+  <meta property="og:image" content="https://www.jardin-prive.com/photos/banniere-bureau-moulures-suspension-osier-jardin-prive.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "additionalType": "https://en.wikipedia.org/wiki/Coworking",
+    "name": "Coworking Jardin Privé",
+    "description": "Espace de coworking à Bordeaux : open space, bureaux fermés privatifs et salle de réunion, à côté du Jardin Public.",
+    "url": "https://www.jardin-prive.com/",
+    "telephone": "+33659406449",
+    "email": "paulinebignon@gmail.com",
+    "image": "https://www.jardin-prive.com/photos/bureau-ferme-4-personnes-coworking-jardin-prive-bordeaux.jpg",
+    "priceRange": "120 € - 595 € HT / mois",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3 rue Mandron",
+      "postalCode": "33000",
+      "addressLocality": "Bordeaux",
+      "addressCountry": "FR"
+    },
+    "sameAs": ["https://share.google/C39ltUQjYaTOPfD9t"]
+  }
+  </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#accueil" class="logo">Le Jardin Privé</a>
-            <ul class="nav-links">
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#offres">Nos Offres</a></li>
-                <li><a href="#acces">Accès</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+
+<header>
+  <nav class="container" aria-label="Navigation principale">
+    <a href="index.html" class="logo">Le Jardin Privé</a>
+    <ul class="nav-links">
+      <li class="optionnel"><a href="index.html" class="actif">Accueil</a></li>
+      <li><a href="offres.html">Nos offres</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero hero-bandeau">
+    <img class="fond" src="photos/banniere-bureau-moulures-suspension-osier-jardin-prive.jpg" alt="Coworking Jardin Privé à Bordeaux - portes à moulures d'origine et suspension en osier">
+    <div class="container">
+      <div class="contenu">
+        <h1>Coworking &amp; bureaux partagés à Bordeaux</h1>
+        <p>Un espace de travail lumineux et convivial dans un immeuble en pierre de taille, à deux pas du Jardin Public et de la place Paul Doumer.</p>
+        <div class="boutons">
+          <a href="offres.html" class="btn">Voir les offres et tarifs</a>
+          <a href="#contact" class="btn btn-ligne">Organiser une visite</a>
         </div>
-    </nav>
+      </div>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section class="hero" id="accueil">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Coworking & Bureaux Partagés à Bordeaux</h1>
-                <p class="subtitle">Un espace de travail inspirant dans un cadre d'exception </p>
-                <p class="address">📍 3 rue Mandron 33000 Bordeaux</p>
-            </div>
-                <img src="photos/couverture.jpg" alt="Espace de coworking Le Jardin Privé à Bordeaux" style="width: 100%; height: 500px; object-fit: cover; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
-        </div>
-    </section>
+  <section>
+    <div class="container">
+      <h2 class="centre">Un lieu unique pour travailler et créer</h2>
+      <p class="chapeau">112 m² traversants, rénovés dans le respect de l'ancien (hauteur sous plafond, moulures, cheminées), partagés par plusieurs sociétés et indépendants dans une ambiance conviviale.</p>
+      <div class="atouts">
+        <div class="atout"><div class="ico">📍</div><h3>Emplacement idéal</h3><p>Rez-de-chaussée d'un immeuble en pierre de taille, à côté du Jardin Public. Deux entrées.</p></div>
+        <div class="atout"><div class="ico">💡</div><h3>Lumineux et calme</h3><p>Grandes fenêtres, belle hauteur sous plafond et bureaux vitrés.</p></div>
+        <div class="atout"><div class="ico">🌱</div><h3>Écoresponsable</h3><p>Plantes, tri sélectif, mobilier chiné : des coworkers créatifs et sensibles à l'environnement.</p></div>
+        <div class="atout"><div class="ico">🤝</div><h3>Formules souples</h3><p>Open space mi-temps ou plein temps, bureaux fermés 3 ou 4 personnes, salle de réunion à l'heure.</p></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Description Section -->
-    <section class="description-section fade-in-section">
-        <div class="description-content">
-            <h2>Un lieu unique pour travailler et créer</h2>
-            <p>
-                Venez travailler dans un bel espace de bureaux partagé de 112 mètres carrés, traversant, avec une belle hauteur sous plafond et deux entrées aux portes du Jardin Public.
-            </p>
-        </div>
-    </section>
+  <section class="fond-clair" id="offres">
+    <div class="container">
+      <h2 class="centre">Nos offres</h2>
+      <p class="chapeau">Tous les tarifs sont hors taxes, par mois. Wifi, cuisine, salle de réunion partagée et douche inclus.</p>
+      <div class="offres">
+        <article class="offre">
+          <div class="carrousel"><div class="piste"><div class="diapo"><img src="photos/open-space-tomettes-coworking-jardin-prive-bordeaux.jpg" alt="Open Space du Co Working Jardin Privé - grand open space lumineux aux tomettes anciennes" loading="lazy"></div><div class="diapo"><img src="photos/postes-open-space-fenetres-coworking-jardin-prive.jpg" alt="Open Space du Co Working Jardin Privé - postes devant les grandes fenêtres" loading="lazy"></div><div class="diapo"><img src="photos/poste-open-space-coworking-jardin-prive-bordeaux.jpg" alt="Open Space du Coworking Jardin Privé - poste de travail individuel" loading="lazy"></div></div></div>
+          <div class="corps">
+            <span class="etiquette">Open space</span>
+            <h3>Poste en open space</h3>
+            <p class="prix">dès 120 € <small>HT / mois</small></p>
+            <ul><li>Mi-temps : 120 € HT</li><li>Plein temps : 190 € HT</li><li>Wifi, cuisine et douche inclus</li></ul>
+            <a href="offres.html#open-space" class="btn btn-ligne">En savoir plus</a>
+          </div>
+        </article>
+        <article class="offre">
+          <div class="carrousel"><div class="piste"><div class="diapo"><img src="photos/bureau-ferme-3-personnes-coworking-jardin-prive-bordeaux.jpg" alt="Bureau 3 personnes Co Working Jardin Privé - bureau fermé lumineux" loading="lazy"></div><div class="diapo"><img src="photos/bureau-ferme-3-personnes-postes-coworking-jardin-prive.jpg" alt="Bureau 3 personnes Co Working Jardin Privé - postes de travail" loading="lazy"></div><div class="diapo"><img src="photos/bureau-ferme-3-personnes-entree-coworking-jardin-prive.jpg" alt="Bureau 3 personnes Co Working Jardin Privé - vue depuis l'entrée" loading="lazy"></div><div class="diapo"><img src="photos/bureau-ferme-4-personnes-coworking-jardin-prive-bordeaux.jpg" alt="Bureau 4 personnes Co Working Jardin Privé - bureau fermé avec grandes fenêtres" loading="lazy"></div><div class="diapo"><img src="photos/bureau-ferme-4-personnes-moulures-coworking-jardin-prive.jpg" alt="Bureau 4 personnes Co Working Jardin Privé - portes à moulures d'origine" loading="lazy"></div><div class="diapo"><img src="photos/bureau-ferme-4-personnes-portes-anciennes-jardin-prive.jpg" alt="Bureau 4 personnes Co Working Jardin Privé - suspension en osier et portes anciennes" loading="lazy"></div></div></div>
+          <div class="corps">
+            <span class="etiquette">Bureau fermé</span>
+            <h3>Bureaux fermés privatifs</h3>
+            <p class="prix">dès 499 € <small>HT / mois</small></p>
+            <ul><li>3 personnes : 499 € HT</li><li>4 personnes : 595 € HT</li><li>Accès 7 jours sur 7</li></ul>
+            <a href="offres.html#bureaux-fermes" class="btn btn-ligne">En savoir plus</a>
+          </div>
+        </article>
+        <article class="offre">
+          <div class="carrousel"><div class="piste"><div class="diapo"><img src="photos/salle-de-reunion-coworking-jardin-prive-bordeaux.jpg" alt="Salle de Réunion du Coworking Jardin Privé" loading="lazy"></div><div class="diapo"><img src="photos/salle-de-reunion-verriere-coworking-jardin-prive.jpg" alt="Salle de Réunion du Coworking Jardin Privé - vue depuis la verrière" loading="lazy"></div></div></div>
+          <div class="corps">
+            <span class="etiquette">À la carte</span>
+            <h3>Salle de réunion</h3>
+            <p class="prix">dès 30 € <small>HT / 2 h</small></p>
+            <ul><li>Demi-journée (4 h) : 55 € HT</li><li>Journée (8 h) : 110 € HT</li><li>Ouverte aux non-coworkers</li></ul>
+            <a href="offres.html#salle-de-reunion" class="btn btn-ligne">En savoir plus</a>
+          </div>
+        </article>
+      </div>
+      <p class="centre" style="margin-top:34px"><a href="offres.html" class="btn">Toutes les offres en détail</a></p>
+    </div>
+  </section>
 
-    <!-- Offers Section -->
-    <section class="offers-section" id="offres">
-        <div class="offers-grid">
-            <!-- Offer 1 -->
-            <div class="offer-card fade-in-section">
-                <div class="offer-images">
-                    <img src="photos/offre1.jpg" alt="Poste individuel en espace partagé" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                </div>
-                <div class="offer-content">
-                    <h3>Poste Individuel mi-temps</h3>
-                    <div class="offer-price">120€ HT par mois</div>
-                    <div class="offer-details">
-                        Prix pour un poste fixe dans un espace ouvert.<br>
-                        Pas de caution, 1 mois de préavis.
-                    </div>
-                    <div class="offer-amenities">
-                        ✓ Accessible 2,5 jours par semaine<br>
-                        ✓ Wifi haut débit<br>
-                        ✓ Salle de réunion<br>
-                        ✓ Kitchenette partagée<br>
-                        ✓ Sanitaires avec douche<br>
-                    </div>
-                </div>
-            </div>
+  <section id="galerie">
+    <div class="container">
+      <h2 class="centre">Découvrez l'espace</h2>
+      <p class="chapeau">Bureaux vitrés, moulures d'origine, plantes et mobilier chiné. Cliquez sur une photo pour l'agrandir.</p>
+      <div class="galerie">
+        <figure class="grand"><img src="photos/open-space-tomettes-coworking-jardin-prive-bordeaux.jpg" alt="Open Space du Co Working Jardin Privé - tomettes anciennes et verrières" loading="lazy"><figcaption>L'open space</figcaption></figure>
+        <figure><img src="photos/postes-open-space-fenetres-coworking-jardin-prive.jpg" alt="Open Space du Co Working Jardin Privé - postes devant les fenêtres" loading="lazy"><figcaption>Postes en open space</figcaption></figure>
+        <figure><img src="photos/salle-de-reunion-coworking-jardin-prive-bordeaux.jpg" alt="Salle de Réunion du Coworking Jardin Privé" loading="lazy"><figcaption>Salle de réunion</figcaption></figure>
+        <figure><img src="photos/bureau-ferme-4-personnes-moulures-coworking-jardin-prive.jpg" alt="Bureau 4 personnes Co Working Jardin Privé - portes à moulures d'origine" loading="lazy"><figcaption>Bureau 4 personnes</figcaption></figure>
+        <figure><img src="photos/bureau-ferme-3-personnes-coworking-jardin-prive-bordeaux.jpg" alt="Bureau 3 personnes Co Working Jardin Privé" loading="lazy"><figcaption>Bureau 3 personnes</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
-            <!-- Offer 2 -->
-            <div class="offer-card fade-in-section">
-                <div class="offer-images">
-                    <img src="photos/offre2.jpg" alt="Poste individuel plein temps en open space" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                </div>
-                 <div class="offer-content">
-                    <h3>Poste Individuel plein temps</h3>
-                    <div class="offer-price">190€ HT par mois</div>
-                    <div class="offer-details">
-                        Prix pour un poste fixe dans un espace ouvert.<br>
-                        Pas de caution, 1 mois de préavis.
-                    </div>
-                    <div class="offer-amenities">
-                        ✓ Accessible 7j / 7<br>
-                        ✓ Wifi haut débit<br>
-                        ✓ Salle de réunion<br>
-                        ✓ Kitchenette partagée<br>
-                        ✓ Sanitaires avec douche<br>
-                    </div>
-                </div>
-            </div>
+  <section class="fond-clair">
+    <div class="container communs">
+      <div class="carrousel grand"><div class="piste"><div class="diapo"><img src="photos/espace-de-vie-bar-coworking-jardin-prive-bordeaux.jpg" alt="Espace de vie du Coworking Jardin Privé - comptoir et tabourets" loading="lazy"></div><div class="diapo"><img src="photos/espace-de-vie-entree-porte-ancienne-coworking-jardin-prive.jpg" alt="Espace de vie du Coworking Jardin Privé - comptoir près de la porte d'entrée ancienne" loading="lazy"></div></div></div>
+      <div>
+        <h2>Des espaces communs ouverts à tous</h2>
+        <p>Les parties communes sont accessibles à l'ensemble des coworkers :</p>
+        <ul>
+          <li>Une cuisine avec grand frigo, congélateurs, 2 micro-ondes et un bar</li>
+          <li>Une salle de réunion partagée avec verrière</li>
+          <li>Un espace de vie</li>
+          <li>Un espace sanitaire : douche, deux WC et deux lavabos</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-            <!-- Offer 3 -->
-            <div class="offer-card fade-in-section">
-                <div class="offer-images">
-                    <img src="photos/offre3.jpg" alt="Bureau fermé privatif" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                </div>
-                 <div class="offer-content">
-                    <h3>Bureau Fermé</h3><br><br>
-                    <div class="offer-price">À partir de 495€ HT/mois</div>
-                    <div class="offer-details">
-                        Prix pour un bureau privatif de 12 m² (2 à 3 postes).<br>
-                        1 mois de caution, 2 mois de préavis.
-                    </div>
-                    <div class="offer-amenities">
-                        ✓ Accessible 7j / 7<br>
-                        ✓ Wifi haut débit<br>
-                        ✓ Salle de réunion<br>
-                        ✓ Kitchenette partagée<br>
-                        ✓ Sanitaires avec douche<br>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section id="avis">
+    <div class="container">
+      <h2 class="centre">Ce qu'en disent nos coworkers</h2>
+      <p class="chapeau">Les avis laissés sur notre fiche Google.</p>
 
-<!-- Map Section -->
-    <section class="map-section fade-in-section" id="acces">
-        <div class="map-header">
-            <h2>Nous trouver</h2>
-            <p>3 rue Mandron, 33000 Bordeaux - aux portes du Jardin Public</p>
-        </div>
-        <div class="map-container">
-            <iframe
-                title="Carte de localisation du Jardin Privé, 3 rue Mandron à Bordeaux"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-0.582681%2C44.847362%2C-0.572681%2C44.854362&amp;layer=mapnik&amp;marker=44.850862%2C-0.577681"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen></iframe>
-        </div>
-    </section>
+      <div id="avis-google"></div>
 
+      <div class="google-bloc">
+        <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.7-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>
+        <a href="https://share.google/C39ltUQjYaTOPfD9t" id="avis-lien" class="btn" target="_blank" rel="noopener">Lire tous nos avis sur Google</a>
+        <a href="https://share.google/C39ltUQjYaTOPfD9t" class="btn btn-ligne" target="_blank" rel="noopener">Laisser un avis</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- Contact Section -->
-    <section class="contact-section" id="contact">
-        <h2>Contactez-nous</h2>
+  <section class="fond-clair" id="contact">
+    <div class="container">
+      <h2 class="centre">Nous trouver - nous contacter</h2>
+      <p class="chapeau">Envie de visiter ? Appelez-nous ou écrivez-nous, nous vous ferons découvrir les lieux.</p>
+      <div class="contact-grille">
         <div class="contact-info">
-            <div class="contact-item">
-                <h3>Téléphone</h3>
-                <a href="tel:+330659406449">+33 (0)6 59 40 64 49</a>
-            </div>
-            <div class="contact-item">
-                <h3>Email</h3>
-                <a href="mailto:contact@votrecoworking.fr">paulinebignon@gmail.com</a>
-            </div>
+          <p><strong>Adresse</strong>3 rue Mandron, 33000 Bordeaux<br>Aux portes du Jardin Public, à côté de la place Paul Doumer</p>
+          <p><strong>Téléphone</strong><a href="tel:+33659406449">06 59 40 64 49</a></p>
+          <p><strong>Email</strong><a href="mailto:paulinebignon@gmail.com">paulinebignon@gmail.com</a></p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=3+rue+Mandron+33000+Bordeaux" class="btn" target="_blank" rel="noopener">Itinéraire</a></p>
         </div>
-        <div class="contact-item">
-            <h3>Nous retrouver</h3>
-            <p>3 rue Mandron<br>33000 Bordeaux</p>
-        </div>
-    </section>
+        <iframe class="carte" title="Carte - 3 rue Mandron, Bordeaux" loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-0.5850%2C44.8465%2C-0.5735%2C44.8530&amp;layer=mapnik"></iframe>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-logo" >Le Jardin Privé</div>
-        <p>&copy; 2026 Le Jardin Privé - Tous droits réservés</p>
-    </footer>
+</main>
 
-    <script>
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+<footer>
+  <div class="container">
+    <p>Coworking Jardin Privé - 3 rue Mandron, 33000 Bordeaux - <a href="offres.html">Offres et tarifs</a></p>
+    <p>© 2026 Le Jardin Privé - Tous droits réservés</p>
+  </div>
+</footer>
 
-        // Fade-in on scroll
-        const faders = document.querySelectorAll('.fade-in-section');
-        
-        const appearOptions = {
-            threshold: 0.15,
-            rootMargin: "0px 0px -100px 0px"
-        };
-
-        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) {
-                    return;
-                } else {
-                    entry.target.classList.add('is-visible');
-                    appearOnScroll.unobserve(entry.target);
-                }
-            });
-        }, appearOptions);
-
-        faders.forEach(fader => {
-            appearOnScroll.observe(fader);
-        });
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+<script src="avis.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
